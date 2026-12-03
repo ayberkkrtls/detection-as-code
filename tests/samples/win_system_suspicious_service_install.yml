@@ -1,0 +1,20 @@
+true_positives:
+  - description: Impacket smbexec style service
+    event:
+      EventID: 7045
+      Provider_Name: 'Service Control Manager'
+      ServiceName: 'BTOBTO'
+      ImagePath: '%COMSPEC% /Q /c echo cd ^> \\127.0.0.1\C$\__output 2^>^&1 > %TEMP%\execute.bat'
+  - description: Service binary in Public folder
+    event:
+      EventID: 7045
+      Provider_Name: 'Service Control Manager'
+      ServiceName: 'WinUpdateSvc'
+      ImagePath: 'C:\Users\Public\svc.exe'
+true_negatives:
+  - description: Legit driver service
+    event:
+      EventID: 7045
+      Provider_Name: 'Service Control Manager'
+      ServiceName: 'Intel Audio'
+      ImagePath: 'C:\Windows\System32\drivers\IntcAudioBus.sys'

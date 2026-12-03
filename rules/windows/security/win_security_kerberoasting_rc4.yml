@@ -1,0 +1,30 @@
+title: Potential Kerberoasting - RC4 Service Ticket Request
+id: f8d7c98e-d9ef-4282-b251-3642b236b96e
+status: stable
+description: |
+  Detects Kerberos service ticket (TGS) requests using RC4-HMAC encryption for user service
+  accounts. In AES-enabled domains this is a strong indicator of Kerberoasting (Rubeus, Impacket GetUserSPNs).
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_main_machine_accounts:
+    ServiceName|endswith: '$'
+  filter_main_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - Legacy applications or service accounts that only support RC4
+level: medium

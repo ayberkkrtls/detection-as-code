@@ -1,0 +1,40 @@
+title: Suspicious PowerShell Encoded Command
+id: e48ffa02-2258-42bf-a8db-63d074e76ef9
+status: stable
+description: |
+  Detects PowerShell started with an encoded command parameter. Loaders, droppers and
+  post-exploitation frameworks (Cobalt Strike, Empire, Sliver) commonly use Base64 encoded
+  commands to hide the real payload from command line logging.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_cli:
+    CommandLine|contains:
+      - ' -e '
+      - ' -en '
+      - ' -enc '
+      - ' -enco'
+      - ' -ec '
+      - ' -EncodedCommand '
+  condition: all of selection_*
+falsepositives:
+  - Software deployment tools (SCCM, Intune) and admin scripts that use encoded commands
+level: high

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (ProcessCommandLine contains "Set-MpPreference" or ProcessCommandLine contains "Add-MpPreference") and (ProcessCommandLine contains "DisableRealtimeMonitoring" or ProcessCommandLine contains "DisableBehaviorMonitoring" or ProcessCommandLine contains "DisableIOAVProtection" or ProcessCommandLine contains "DisableScriptScanning" or ProcessCommandLine contains "DisableBlockAtFirstSeen" or ProcessCommandLine contains "ExclusionPath" or ProcessCommandLine contains "ExclusionProcess" or ProcessCommandLine contains "ExclusionExtension")

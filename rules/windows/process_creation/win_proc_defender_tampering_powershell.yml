@@ -1,0 +1,36 @@
+title: Microsoft Defender Tampering via PowerShell
+id: 0a6b19aa-23fb-4caf-9d0f-dd709beff154
+status: stable
+description: |
+  Detects use of Set-MpPreference / Add-MpPreference to disable Microsoft Defender protection
+  features or add exclusions. Attackers do this right before dropping their payload.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+  - https://learn.microsoft.com/en-us/powershell/module/defender/set-mppreference
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_cmdlet:
+    CommandLine|contains:
+      - 'Set-MpPreference'
+      - 'Add-MpPreference'
+  selection_option:
+    CommandLine|contains:
+      - 'DisableRealtimeMonitoring'
+      - 'DisableBehaviorMonitoring'
+      - 'DisableIOAVProtection'
+      - 'DisableScriptScanning'
+      - 'DisableBlockAtFirstSeen'
+      - 'ExclusionPath'
+      - 'ExclusionProcess'
+      - 'ExclusionExtension'
+  condition: all of selection_*
+falsepositives:
+  - Endpoint management teams adding sanctioned exclusions (should be done via GPO/Intune, not ad hoc)
+level: high

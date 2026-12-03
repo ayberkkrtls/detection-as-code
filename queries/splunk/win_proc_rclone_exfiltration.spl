@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\rclone.exe" OR Description="Rsync for cloud storage" CommandLine IN ("* copy *", "* sync *", "* move *") CommandLine IN ("*mega:*", "*pcloud:*", "*dropbox:*", "*gdrive:*", "*s3:*", "*ftp:*", "*sftp:*", "*--config*")

@@ -1,0 +1,21 @@
+true_positives:
+  - description: Rubeus requesting RC4 ticket for SQL service account
+    event:
+      EventID: 4769
+      ServiceName: 'svc_mssql'
+      TicketEncryptionType: '0x17'
+      Status: '0x0'
+      TargetUserName: 'bob@CORP.LOCAL'
+true_negatives:
+  - description: Normal AES ticket
+    event:
+      EventID: 4769
+      ServiceName: 'svc_mssql'
+      TicketEncryptionType: '0x12'
+      Status: '0x0'
+  - description: RC4 ticket for a computer account
+    event:
+      EventID: 4769
+      ServiceName: 'WS0142$'
+      TicketEncryptionType: '0x17'
+      Status: '0x0'

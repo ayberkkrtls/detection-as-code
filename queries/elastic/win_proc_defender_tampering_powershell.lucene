@@ -1,0 +1,1 @@
+(process.command_line:(*Set\-MpPreference* OR *Add\-MpPreference*)) AND (process.command_line:(*DisableRealtimeMonitoring* OR *DisableBehaviorMonitoring* OR *DisableIOAVProtection* OR *DisableScriptScanning* OR *DisableBlockAtFirstSeen* OR *ExclusionPath* OR *ExclusionProcess* OR *ExclusionExtension*))

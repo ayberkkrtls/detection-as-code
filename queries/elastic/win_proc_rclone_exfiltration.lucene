@@ -1,0 +1,1 @@
+(process.executable:*\\rclone.exe OR process.pe.description:Rsync\ for\ cloud\ storage) AND (process.command_line:(*\ copy\ * OR *\ sync\ * OR *\ move\ *)) AND (process.command_line:(*mega\:* OR *pcloud\:* OR *dropbox\:* OR *gdrive\:* OR *s3\:* OR *ftp\:* OR *sftp\:* OR *\-\-config*))

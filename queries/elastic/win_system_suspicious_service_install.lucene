@@ -1,0 +1,1 @@
+winlog.channel:System AND ((winlog.provider_name:Service\ Control\ Manager AND event.code:7045) AND (winlog.event_data.ImagePath:(*\\AppData\\* OR *\\Users\\Public\\* OR *\\Windows\\Temp\\* OR *\\ProgramData\\* OR *powershell* OR *cmd.exe\ \/c* OR *cmd\ \/c* OR *%COMSPEC%* OR *mshta* OR *rundll32*)))

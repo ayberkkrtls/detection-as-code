@@ -1,0 +1,1 @@
+((process.executable:(*\\net.exe OR *\\net1.exe)) OR (process.pe.original_file_name:(net.exe OR net1.exe))) AND (process.command_line:*\ group* AND process.command_line:*\/do*) AND (process.command_line:(*domain\ admins* OR *enterprise\ admins* OR *schema\ admins* OR *domain\ controllers* OR *account\ operators*))

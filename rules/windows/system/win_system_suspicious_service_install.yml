@@ -1,0 +1,38 @@
+title: Suspicious Service Installation
+id: abdd30bf-f82d-4837-80f1-0ef657c14c21
+status: stable
+description: |
+  Detects installation of a Windows service whose binary path points to a user-writable
+  location or launches a script interpreter. Common for persistence and for tools such as
+  Cobalt Strike, Metasploit psexec and Impacket smbexec.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_eid:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\Windows\Temp\'
+      - '\ProgramData\'
+      - 'powershell'
+      - 'cmd.exe /c'
+      - 'cmd /c'
+      - '%COMSPEC%'
+      - 'mshta'
+      - 'rundll32'
+  condition: all of selection_*
+falsepositives:
+  - Some third-party software installs services under ProgramData
+level: high

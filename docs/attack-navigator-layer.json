@@ -1,0 +1,180 @@
+{
+  "name": "Detection-as-Code coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by the Sigma rules in this repository (score = number of rules).",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showName": true,
+    "showID": true,
+    "hideDisabled": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Suspicious LSASS Process Memory Access"
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Remote Execution via PsExec-like Service"
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Suspicious PowerShell Encoded Command"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Scheduled Task Created with Suspicious Command or Location"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Suspicious PowerShell Encoded Command"
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Linux Reverse Shell Command"
+    },
+    {
+      "techniqueID": "T1069.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Privileged Domain Group Enumeration via Net.exe"
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Windows Security Audit Log Cleared"
+    },
+    {
+      "techniqueID": "T1087.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Privileged Domain Group Enumeration via Net.exe"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Account Added to Local Administrators Group"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "File Download via Certutil"
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Office Application Spawning Shell or LOLBin"
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Shadow Copy or Backup Catalog Deletion"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Suspicious Service Installation"
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Potential Kerberoasting - RC4 Service Ticket Request"
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Microsoft Defender Tampering via PowerShell"
+    },
+    {
+      "techniqueID": "T1562.008",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "AWS CloudTrail Logging Disabled or Deleted"
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Office Application Spawning Shell or LOLBin"
+    },
+    {
+      "techniqueID": "T1567.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Data Exfiltration to Cloud Storage via Rclone"
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "Remote Execution via PsExec-like Service"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fff3b0",
+      "#ff8c42",
+      "#d7263d"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b8f",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "metadata": [
+    {
+      "name": "generated_by",
+      "value": "tools/coverage.py"
+    }
+  ]
+}

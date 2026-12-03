@@ -1,0 +1,18 @@
+true_positives:
+  - description: Disabling real-time protection
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell Set-MpPreference -DisableRealtimeMonitoring $true'
+  - description: Excluding the whole C drive
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell -c Add-MpPreference -ExclusionPath C:\'
+true_negatives:
+  - description: Reading Defender status
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell Get-MpPreference | Select DisableRealtimeMonitoring'
+  - description: Updating signatures
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell Update-MpSignature'

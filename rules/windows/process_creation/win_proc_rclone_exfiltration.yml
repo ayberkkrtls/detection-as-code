@@ -1,0 +1,40 @@
+title: Data Exfiltration to Cloud Storage via Rclone
+id: b6a3029e-3ca4-4d75-bf49-eca4b143cd96
+status: experimental
+description: |
+  Detects rclone copying or syncing data to cloud storage providers. Ransomware affiliates
+  (Conti, LockBit, BlackCat) widely use rclone for double-extortion data theft.
+references:
+  - https://attack.mitre.org/techniques/T1567/002/
+  - https://rclone.org/commands/
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.exfiltration
+  - attack.t1567.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\rclone.exe'
+    - Description: 'Rsync for cloud storage'
+  selection_action:
+    CommandLine|contains:
+      - ' copy '
+      - ' sync '
+      - ' move '
+  selection_remote:
+    CommandLine|contains:
+      - 'mega:'
+      - 'pcloud:'
+      - 'dropbox:'
+      - 'gdrive:'
+      - 's3:'
+      - 'ftp:'
+      - 'sftp:'
+      - '--config'
+  condition: all of selection_*
+falsepositives:
+  - Sanctioned backup jobs using rclone (allow-list by host and service account)
+level: high

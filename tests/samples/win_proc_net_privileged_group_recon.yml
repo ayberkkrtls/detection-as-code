@@ -1,0 +1,22 @@
+true_positives:
+  - description: Enumerating Domain Admins
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      OriginalFileName: 'net.exe'
+      CommandLine: 'net group "Domain Admins" /domain'
+  - description: net1 enumerating Enterprise Admins
+    event:
+      Image: 'C:\Windows\System32\net1.exe'
+      OriginalFileName: 'net1.exe'
+      CommandLine: 'C:\Windows\system32\net1  group "enterprise admins" /do'
+true_negatives:
+  - description: Mapping a network drive
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      OriginalFileName: 'net.exe'
+      CommandLine: 'net use Z: \\fileserver\share'
+  - description: Local group listing
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      OriginalFileName: 'net.exe'
+      CommandLine: 'net localgroup administrators'

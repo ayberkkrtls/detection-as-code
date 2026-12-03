@@ -1,0 +1,1 @@
+source="WinEventLog:System" Provider_Name="Service Control Manager" EventCode=7045 ImagePath IN ("*\\AppData\\*", "*\\Users\\Public\\*", "*\\Windows\\Temp\\*", "*\\ProgramData\\*", "*powershell*", "*cmd.exe /c*", "*cmd /c*", "*%COMSPEC%*", "*mshta*", "*rundll32*")

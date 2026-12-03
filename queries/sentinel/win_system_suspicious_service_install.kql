@@ -1,0 +1,2 @@
+Event
+| where (Source =~ "Service Control Manager" and EventID == 7045) and (EventData contains "\\AppData\\" or EventData contains "\\Users\\Public\\" or EventData contains "\\Windows\\Temp\\" or EventData contains "\\ProgramData\\" or EventData contains "powershell" or EventData contains "cmd.exe /c" or EventData contains "cmd /c" or EventData contains "%COMSPEC%" or EventData contains "mshta" or EventData contains "rundll32")

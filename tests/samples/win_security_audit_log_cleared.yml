@@ -1,0 +1,11 @@
+true_positives:
+  - description: Security log cleared with wevtutil
+    event:
+      EventID: 1102
+      Provider_Name: 'Microsoft-Windows-Eventlog'
+      SubjectUserName: 'bob'
+true_negatives:
+  - description: Different Eventlog event
+    event:
+      EventID: 1100
+      Provider_Name: 'Microsoft-Windows-Eventlog'

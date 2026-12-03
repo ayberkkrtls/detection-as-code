@@ -1,0 +1,1 @@
+(CommandLine:(*\/dev\/tcp\/* OR *\/dev\/udp\/*)) OR ((Image:(*\/nc OR *\/ncat OR *\/netcat OR *\/nc.traditional)) AND (CommandLine:(*\ \-e\ * OR *\ \-c\ *))) OR (Image:*\/socat AND (CommandLine:*exec\:* AND CommandLine:*tcp*))

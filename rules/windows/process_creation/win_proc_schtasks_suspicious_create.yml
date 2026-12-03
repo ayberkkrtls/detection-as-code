@@ -1,0 +1,40 @@
+title: Scheduled Task Created with Suspicious Command or Location
+id: b13acc42-bc3f-4548-916d-941c1563e2b3
+status: stable
+description: |
+  Detects schtasks.exe creating a task that runs a script interpreter or a binary from a
+  user-writable directory, a common persistence mechanism for commodity malware.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.privilege-escalation
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\schtasks.exe'
+    - OriginalFileName: 'schtasks.exe'
+  selection_create:
+    CommandLine|contains: '/create'
+  selection_susp:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\Temp\'
+      - 'powershell'
+      - 'mshta'
+      - 'wscript'
+      - 'cscript'
+      - 'cmd /c'
+      - 'rundll32'
+      - 'regsvr32'
+  condition: all of selection_*
+falsepositives:
+  - Software updaters that register tasks under the user profile
+level: medium

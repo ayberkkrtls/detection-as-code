@@ -1,0 +1,430 @@
+{
+  "targets": {
+    "splunk": {
+      "label": "Splunk SPL",
+      "short": "Splunk"
+    },
+    "sentinel": {
+      "label": "Microsoft Sentinel / Defender XDR (KQL)",
+      "short": "Sentinel"
+    },
+    "qradar": {
+      "label": "IBM QRadar AQL",
+      "short": "QRadar"
+    },
+    "elastic": {
+      "label": "Elastic / OpenSearch / Wazuh Indexer (Lucene)",
+      "short": "Elastic"
+    },
+    "esql": {
+      "label": "Elastic ES|QL",
+      "short": "ES|QL"
+    }
+  },
+  "rules": {
+    "aws_cloudtrail_logging_disabled": {
+      "path": "rules/cloud/aws/aws_cloudtrail_logging_disabled.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/aws_cloudtrail_logging_disabled.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/aws_cloudtrail_logging_disabled.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/aws_cloudtrail_logging_disabled.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/aws_cloudtrail_logging_disabled.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/aws_cloudtrail_logging_disabled.esql"
+        }
+      }
+    },
+    "lnx_proc_reverse_shell": {
+      "path": "rules/linux/process_creation/lnx_proc_reverse_shell.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/lnx_proc_reverse_shell.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/lnx_proc_reverse_shell.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/lnx_proc_reverse_shell.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/lnx_proc_reverse_shell.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/lnx_proc_reverse_shell.esql"
+        }
+      }
+    },
+    "win_proc_access_lsass_memory": {
+      "path": "rules/windows/process_access/win_proc_access_lsass_memory.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_access_lsass_memory.spl"
+        },
+        "sentinel": {
+          "status": "unsupported",
+          "reason": "Unable to determine table name from rule.  The query table is determined in the following order of priority:"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_access_lsass_memory.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_access_lsass_memory.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_access_lsass_memory.esql"
+        }
+      }
+    },
+    "win_proc_certutil_download": {
+      "path": "rules/windows/process_creation/win_proc_certutil_download.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_certutil_download.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_certutil_download.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_certutil_download.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_certutil_download.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_certutil_download.esql"
+        }
+      }
+    },
+    "win_proc_defender_tampering_powershell": {
+      "path": "rules/windows/process_creation/win_proc_defender_tampering_powershell.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_defender_tampering_powershell.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_defender_tampering_powershell.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_defender_tampering_powershell.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_defender_tampering_powershell.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_defender_tampering_powershell.esql"
+        }
+      }
+    },
+    "win_proc_inhibit_system_recovery": {
+      "path": "rules/windows/process_creation/win_proc_inhibit_system_recovery.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_inhibit_system_recovery.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_inhibit_system_recovery.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_inhibit_system_recovery.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_inhibit_system_recovery.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_inhibit_system_recovery.esql"
+        }
+      }
+    },
+    "win_proc_net_privileged_group_recon": {
+      "path": "rules/windows/process_creation/win_proc_net_privileged_group_recon.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_net_privileged_group_recon.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_net_privileged_group_recon.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_net_privileged_group_recon.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_net_privileged_group_recon.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_net_privileged_group_recon.esql"
+        }
+      }
+    },
+    "win_proc_office_spawn_shell": {
+      "path": "rules/windows/process_creation/win_proc_office_spawn_shell.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_office_spawn_shell.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_office_spawn_shell.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_office_spawn_shell.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_office_spawn_shell.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_office_spawn_shell.esql"
+        }
+      }
+    },
+    "win_proc_powershell_encoded_command": {
+      "path": "rules/windows/process_creation/win_proc_powershell_encoded_command.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_powershell_encoded_command.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_powershell_encoded_command.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_powershell_encoded_command.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_powershell_encoded_command.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_powershell_encoded_command.esql"
+        }
+      }
+    },
+    "win_proc_psexec_remote_execution": {
+      "path": "rules/windows/process_creation/win_proc_psexec_remote_execution.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_psexec_remote_execution.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_psexec_remote_execution.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_psexec_remote_execution.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_psexec_remote_execution.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_psexec_remote_execution.esql"
+        }
+      }
+    },
+    "win_proc_rclone_exfiltration": {
+      "path": "rules/windows/process_creation/win_proc_rclone_exfiltration.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_rclone_exfiltration.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_rclone_exfiltration.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_rclone_exfiltration.aql",
+          "note": "payload search fallback (unmapped fields)"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_rclone_exfiltration.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_rclone_exfiltration.esql"
+        }
+      }
+    },
+    "win_proc_schtasks_suspicious_create": {
+      "path": "rules/windows/process_creation/win_proc_schtasks_suspicious_create.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_proc_schtasks_suspicious_create.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_proc_schtasks_suspicious_create.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_proc_schtasks_suspicious_create.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_proc_schtasks_suspicious_create.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_proc_schtasks_suspicious_create.esql"
+        }
+      }
+    },
+    "win_security_audit_log_cleared": {
+      "path": "rules/windows/security/win_security_audit_log_cleared.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_security_audit_log_cleared.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_security_audit_log_cleared.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_security_audit_log_cleared.aql",
+          "note": "payload search fallback (unmapped fields)"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_security_audit_log_cleared.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_security_audit_log_cleared.esql"
+        }
+      }
+    },
+    "win_security_kerberoasting_rc4": {
+      "path": "rules/windows/security/win_security_kerberoasting_rc4.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_security_kerberoasting_rc4.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_security_kerberoasting_rc4.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_security_kerberoasting_rc4.aql"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_security_kerberoasting_rc4.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_security_kerberoasting_rc4.esql"
+        }
+      }
+    },
+    "win_security_member_added_local_admins": {
+      "path": "rules/windows/security/win_security_member_added_local_admins.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_security_member_added_local_admins.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_security_member_added_local_admins.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_security_member_added_local_admins.aql",
+          "note": "payload search fallback (unmapped fields)"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_security_member_added_local_admins.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_security_member_added_local_admins.esql"
+        }
+      }
+    },
+    "win_system_suspicious_service_install": {
+      "path": "rules/windows/system/win_system_suspicious_service_install.yml",
+      "results": {
+        "splunk": {
+          "status": "ok",
+          "file": "queries/splunk/win_system_suspicious_service_install.spl"
+        },
+        "sentinel": {
+          "status": "ok",
+          "file": "queries/sentinel/win_system_suspicious_service_install.kql"
+        },
+        "qradar": {
+          "status": "ok",
+          "file": "queries/qradar/win_system_suspicious_service_install.aql",
+          "note": "payload search fallback (unmapped fields)"
+        },
+        "elastic": {
+          "status": "ok",
+          "file": "queries/elastic/win_system_suspicious_service_install.lucene"
+        },
+        "esql": {
+          "status": "ok",
+          "file": "queries/esql/win_system_suspicious_service_install.esql"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+true_positives:
+  - description: Ransomware deleting shadow copies
+    event:
+      Image: 'C:\Windows\System32\vssadmin.exe'
+      CommandLine: 'vssadmin.exe Delete Shadows /All /Quiet'
+  - description: WMIC shadow copy deletion
+    event:
+      Image: 'C:\Windows\System32\wbem\WMIC.exe'
+      CommandLine: 'wmic shadowcopy delete'
+  - description: Disabling Windows recovery
+    event:
+      Image: 'C:\Windows\System32\bcdedit.exe'
+      CommandLine: 'bcdedit /set {default} recoveryenabled No'
+true_negatives:
+  - description: Listing shadow copies
+    event:
+      Image: 'C:\Windows\System32\vssadmin.exe'
+      CommandLine: 'vssadmin list shadows'
+  - description: Viewing boot configuration
+    event:
+      Image: 'C:\Windows\System32\bcdedit.exe'
+      CommandLine: 'bcdedit /enum'

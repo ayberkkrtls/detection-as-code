@@ -1,0 +1,1 @@
+CommandLine IN ("*/dev/tcp/*", "*/dev/udp/*") OR (Image IN ("*/nc", "*/ncat", "*/netcat", "*/nc.traditional") CommandLine IN ("* -e *", "* -c *")) OR (Image="*/socat" CommandLine="*exec:*" CommandLine="*tcp*")

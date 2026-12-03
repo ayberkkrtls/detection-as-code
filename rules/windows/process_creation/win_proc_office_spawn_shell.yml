@@ -1,0 +1,44 @@
+title: Office Application Spawning Shell or LOLBin
+id: 70d6d58d-dd16-4862-a9f2-df1abff2a1ee
+status: stable
+description: |
+  Detects Microsoft Office applications spawning a command interpreter or a living-off-the-land
+  binary. This is a classic indicator of a malicious macro or exploit document delivered via phishing.
+references:
+  - https://attack.mitre.org/techniques/T1566/001/
+  - https://attack.mitre.org/techniques/T1204/002/
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.initial-access
+  - attack.t1566.001
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\OUTLOOK.EXE'
+      - '\MSACCESS.EXE'
+      - '\ONENOTE.EXE'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\regsvr32.exe'
+      - '\rundll32.exe'
+      - '\certutil.exe'
+      - '\bitsadmin.exe'
+  condition: all of selection_*
+falsepositives:
+  - Business add-ins or legacy macros that intentionally start helper processes
+level: high

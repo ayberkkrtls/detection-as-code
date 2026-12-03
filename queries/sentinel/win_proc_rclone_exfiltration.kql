@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\rclone.exe" or ProcessVersionInfoFileDescription =~ "Rsync for cloud storage") and (ProcessCommandLine contains " copy " or ProcessCommandLine contains " sync " or ProcessCommandLine contains " move ") and (ProcessCommandLine contains "mega:" or ProcessCommandLine contains "pcloud:" or ProcessCommandLine contains "dropbox:" or ProcessCommandLine contains "gdrive:" or ProcessCommandLine contains "s3:" or ProcessCommandLine contains "ftp:" or ProcessCommandLine contains "sftp:" or ProcessCommandLine contains "--config")

@@ -1,0 +1,1 @@
+process.parent.executable:(*\\PSEXESVC.exe OR *\\PAExec.exe OR *\\csexecsvc.exe OR *\\RemComSvc.exe)

@@ -1,0 +1,13 @@
+true_positives:
+  - description: Backdoor account added to Administrators
+    event:
+      EventID: 4732
+      TargetSid: 'S-1-5-32-544'
+      TargetUserName: 'Administrators'
+      MemberName: 'CN=support,CN=Users,DC=corp,DC=local'
+true_negatives:
+  - description: Member added to Remote Desktop Users
+    event:
+      EventID: 4732
+      TargetSid: 'S-1-5-32-555'
+      TargetUserName: 'Remote Desktop Users'

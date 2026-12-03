@@ -1,0 +1,29 @@
+title: AWS CloudTrail Logging Disabled or Deleted
+id: f5adc7a7-151a-49ae-a133-3803a574926d
+status: stable
+description: |
+  Detects API calls that stop, delete or modify a CloudTrail trail. Attackers in AWS
+  disable audit logging to blind defenders before further actions.
+references:
+  - https://attack.mitre.org/techniques/T1562/008/
+  - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_Operations.html
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.defense-evasion
+  - attack.t1562.008
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'cloudtrail.amazonaws.com'
+    eventName:
+      - 'StopLogging'
+      - 'DeleteTrail'
+      - 'UpdateTrail'
+      - 'PutEventSelectors'
+  condition: selection
+falsepositives:
+  - Infrastructure-as-code pipelines updating trail configuration
+level: high

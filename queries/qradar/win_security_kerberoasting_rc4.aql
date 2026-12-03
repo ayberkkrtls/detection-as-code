@@ -1,0 +1,1 @@
+SELECT * FROM events WHERE devicetype=12 AND ("Event ID"=4769 AND "Ticket Encryption Type"='0x17' AND Status='0x0') AND (NOT((LOWER("Service Name") LIKE '%$' OR "Service Name"='krbtgt')))

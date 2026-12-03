@@ -1,0 +1,39 @@
+title: Linux Reverse Shell Command
+id: 6b195d7f-c50b-42aa-a642-ba12e8f22f8e
+status: stable
+description: |
+  Detects common reverse shell one-liners on Linux using bash /dev/tcp redirection,
+  netcat with command execution or socat exec.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_devtcp:
+    CommandLine|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  selection_netcat:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+      - '/nc.traditional'
+    CommandLine|contains:
+      - ' -e '
+      - ' -c '
+  selection_socat:
+    Image|endswith: '/socat'
+    CommandLine|contains|all:
+      - 'exec:'
+      - 'tcp'
+  condition: 1 of selection_*
+falsepositives:
+  - Penetration tests and CTF environments
+level: high

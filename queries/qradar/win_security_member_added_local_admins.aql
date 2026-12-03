@@ -1,0 +1,1 @@
+SELECT * FROM events WHERE devicetype=12 AND "Event ID"=4732 AND LOWER(UTF8(payload)) LIKE '%s-1-5-32-544%'

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (ProcessCommandLine contains "/dev/tcp/" or ProcessCommandLine contains "/dev/udp/") or ((FolderPath endswith "/nc" or FolderPath endswith "/ncat" or FolderPath endswith "/netcat" or FolderPath endswith "/nc.traditional") and (ProcessCommandLine contains " -e " or ProcessCommandLine contains " -c ")) or (FolderPath endswith "/socat" and (ProcessCommandLine contains "exec:" and ProcessCommandLine contains "tcp"))

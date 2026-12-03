@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ((FolderPath endswith "\\net.exe" or FolderPath endswith "\\net1.exe") or (ProcessVersionInfoOriginalFileName in~ ("net.exe", "net1.exe"))) and (ProcessCommandLine contains " group" and ProcessCommandLine contains "/do") and (ProcessCommandLine contains "domain admins" or ProcessCommandLine contains "enterprise admins" or ProcessCommandLine contains "schema admins" or ProcessCommandLine contains "domain controllers" or ProcessCommandLine contains "account operators")

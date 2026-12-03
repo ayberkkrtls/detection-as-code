@@ -1,0 +1,17 @@
+true_positives:
+  - description: Copying file shares to MEGA
+    event:
+      Image: 'C:\Users\Public\rclone.exe'
+      Description: 'Rsync for cloud storage'
+      CommandLine: 'rclone.exe copy \\fs01\finance mega:backup -q --ignore-existing --transfers 16'
+  - description: Renamed rclone with config file
+    event:
+      Image: 'C:\ProgramData\svchost64.exe'
+      Description: 'Rsync for cloud storage'
+      CommandLine: 'svchost64.exe sync D:\HR remote:loot --config C:\ProgramData\rc.conf'
+true_negatives:
+  - description: Checking rclone version
+    event:
+      Image: 'C:\Tools\rclone.exe'
+      Description: 'Rsync for cloud storage'
+      CommandLine: 'rclone.exe version'

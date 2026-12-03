@@ -1,0 +1,22 @@
+true_positives:
+  - description: Persistence task running a payload from AppData
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      OriginalFileName: 'schtasks.exe'
+      CommandLine: 'schtasks /Create /SC ONLOGON /TN "OneDrive Update" /TR "C:\Users\bob\AppData\Roaming\upd.exe"'
+  - description: Task launching PowerShell every minute
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      OriginalFileName: 'schtasks.exe'
+      CommandLine: 'schtasks.exe /create /sc minute /mo 1 /tn sync /tr "powershell -w hidden -f C:\ProgramData\s.ps1"'
+true_negatives:
+  - description: Querying existing tasks
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      OriginalFileName: 'schtasks.exe'
+      CommandLine: 'schtasks /query /fo LIST /v'
+  - description: Vendor task in Program Files
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      OriginalFileName: 'schtasks.exe'
+      CommandLine: 'schtasks /create /tn "Adobe Updater" /tr "C:\Program Files\Adobe\updater.exe" /sc daily'

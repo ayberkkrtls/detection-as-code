@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "\\PSEXESVC.exe" or InitiatingProcessFolderPath endswith "\\PAExec.exe" or InitiatingProcessFolderPath endswith "\\csexecsvc.exe" or InitiatingProcessFolderPath endswith "\\RemComSvc.exe"

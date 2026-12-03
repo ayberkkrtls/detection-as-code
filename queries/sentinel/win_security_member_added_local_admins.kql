@@ -1,0 +1,2 @@
+SecurityEvent
+| where EventID == 4732 and TargetSid =~ "S-1-5-32-544"

@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\schtasks.exe" OR OriginalFileName="schtasks.exe" CommandLine="*/create*" CommandLine IN ("*\\AppData\\*", "*\\Users\\Public\\*", "*\\Temp\\*", "*powershell*", "*mshta*", "*wscript*", "*cscript*", "*cmd /c*", "*rundll32*", "*regsvr32*")

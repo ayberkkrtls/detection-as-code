@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where ends_with(process.parent.executable, "\\PSEXESVC.exe") or ends_with(process.parent.executable, "\\PAExec.exe") or ends_with(process.parent.executable, "\\csexecsvc.exe") or ends_with(process.parent.executable, "\\RemComSvc.exe")

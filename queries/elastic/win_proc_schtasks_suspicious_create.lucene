@@ -1,0 +1,1 @@
+(process.executable:*\\schtasks.exe OR process.pe.original_file_name:schtasks.exe) AND process.command_line:*\/create* AND (process.command_line:(*\\AppData\\* OR *\\Users\\Public\\* OR *\\Temp\\* OR *powershell* OR *mshta* OR *wscript* OR *cscript* OR *cmd\ \/c* OR *rundll32* OR *regsvr32*))

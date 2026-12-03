@@ -1,0 +1,22 @@
+true_positives:
+  - description: Macro dropper launching hidden encoded PowerShell
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      OriginalFileName: 'PowerShell.EXE'
+      CommandLine: 'powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA'
+  - description: Renamed PowerShell binary caught via OriginalFileName
+    event:
+      Image: 'C:\Users\Public\svc.exe'
+      OriginalFileName: 'PowerShell.EXE'
+      CommandLine: 'svc.exe -NoProfile -EncodedCommand JABjAGwAaQBlAG4AdAA='
+true_negatives:
+  - description: Admin running a signed script
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      OriginalFileName: 'PowerShell.EXE'
+      CommandLine: 'powershell.exe -ExecutionPolicy Bypass -File C:\Scripts\inventory.ps1'
+  - description: Unrelated binary with similar flag
+    event:
+      Image: 'C:\Program Files\7-Zip\7z.exe'
+      OriginalFileName: '7z.exe'
+      CommandLine: '7z.exe a -enc archive.7z C:\data'

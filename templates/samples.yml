@@ -1,0 +1,11 @@
+# Same file name as the rule. Field names must match the rule's Sigma field names.
+true_positives:
+  - description: Attack behaviour the rule must catch
+    event:
+      Image: 'C:\Users\Public\example.exe'
+      ParentImage: 'C:\Windows\explorer.exe'
+true_negatives:
+  - description: Benign look-alike the rule must ignore
+    event:
+      Image: 'C:\Program Files\Vendor\example.exe'
+      ParentImage: 'C:\Program Files\Vendor\launcher.exe'

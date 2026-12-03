@@ -1,0 +1,37 @@
+title: Suspicious LSASS Process Memory Access
+id: ddbbfa59-013a-460a-a63b-52b28d85218c
+status: stable
+description: |
+  Detects a non-system process opening a handle to lsass.exe with access rights that allow
+  reading process memory. Used by Mimikatz, ProcDump, nanodump and similar credential dumpers.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-10-processaccess
+author: ayberkkrtls
+date: 2026-12-03
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x147a'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_main_system:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Windows\SysWOW64\'
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\ProgramData\Microsoft\Windows Defender\'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - EDR / AV agents installed outside the filtered paths (add them to a filter)
+level: high
